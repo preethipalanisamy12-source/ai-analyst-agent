@@ -1,0 +1,291 @@
+# The Question Catalog: every question type the analyst can answer.
+# Each entry says what data it needs, how much history it needs,
+# which analysis function computes it, and which phrases trigger it.
+# Add a new question = add an entry here + one function in analyses.py.
+
+categories:
+  - Sales & revenue
+  - Products
+  - Customers
+  - Marketing & channels
+  - Profitability
+  - Forecasting & risk
+  - Data quality
+
+questions:
+  - id: data_health
+    category: Data quality
+    title: Is my data good enough? (data health check)
+    examples: ["Is my data clean?", "Check my data quality"]
+    keywords: [is my data clean, is my data, my data clean, data quality, data health, clean data, missing values, duplicates, is my data good, data issues]
+    requires: []
+    min_rows: 1
+    fn: data_health
+
+  - id: kpi_summary
+    category: Sales & revenue
+    title: Business snapshot (key numbers)
+    examples: ["Give me an overview of the business", "What are my key numbers?"]
+    keywords: [overview, snapshot, summary, key numbers, kpi, how is the business, how are we doing, total sales, total revenue, how much did we sell, average order value]
+    requires: [revenue]
+    min_rows: 1
+    fn: kpi_summary
+
+  - id: revenue_trend
+    category: Sales & revenue
+    title: Revenue trend over time
+    examples: ["How has revenue changed over time?", "Show me monthly sales"]
+    keywords: [revenue trend, sales trend, over time, monthly sales, monthly revenue, sales over time, how has revenue, revenue by month]
+    requires: [date, revenue]
+    min_days: 60
+    fn: revenue_trend
+
+  - id: growth_mom
+    category: Sales & revenue
+    title: Month-over-month growth
+    examples: ["Are we growing?", "What is our monthly growth rate?"]
+    keywords: [growth, growing, growth rate, month over month, mom, grow, declining, going up, going down]
+    requires: [date, revenue]
+    min_days: 90
+    fn: growth_mom
+
+  - id: aov_trend
+    category: Sales & revenue
+    title: Average order value over time
+    examples: ["Is the average basket size changing?", "How is order value trending?"]
+    keywords: [average order value trend, aov, basket size, order value, spend per order, average order]
+    requires: [date, revenue, order_id]
+    min_days: 60
+    fn: aov_trend
+
+  - id: weekday_pattern
+    category: Sales & revenue
+    title: Best and worst days of the week
+    examples: ["Which day of the week sells most?", "Are weekends better?"]
+    keywords: [day of the week, weekday, weekend, which day, busiest day, best day, slowest day]
+    requires: [date, revenue]
+    min_days: 28
+    fn: weekday_pattern
+
+  - id: seasonality
+    category: Sales & revenue
+    title: Seasonality (best and worst months)
+    examples: ["Which months are our peak season?", "Is there seasonality in sales?"]
+    keywords: [seasonality, seasonal, peak season, off season, which month, festival, best month, slow season, peak months]
+    requires: [date, revenue]
+    min_days: 365
+    fn: seasonality
+
+  - id: top_products
+    category: Products
+    title: Best-selling products
+    examples: ["What are my top products?", "Which products bring the most revenue?"]
+    keywords: [most revenue, products bring, top products, best selling, bestseller, best seller, top selling, best products, top items, which products sell, most popular product, star product]
+    requires: [product, revenue]
+    fn: top_products
+
+  - id: bottom_products
+    category: Products
+    title: Weakest products
+    examples: ["Which products sell the least?", "What are the worst performing products?"]
+    keywords: [worst performing, worst performers, performing products, worst products, weakest, bottom products, least selling, poor performing, underperforming product, slow moving, dead stock, sell the least, lowest selling]
+    requires: [product, revenue]
+    fn: bottom_products
+
+  - id: category_share
+    category: Products
+    title: Revenue share by category
+    examples: ["Which category earns the most?", "How is revenue split across categories?"]
+    keywords: [category, categories, product mix, revenue split, category share, which category, product category]
+    requires: [category, revenue]
+    fn: category_share
+
+  - id: basket_pairs
+    category: Products
+    title: Products bought together
+    examples: ["Which products are bought together?", "What can I bundle?"]
+    keywords: [bought together, bundle, bundling, cross sell, cross-sell, frequently bought, basket analysis, pairs, go together, combo, upsell]
+    requires: [order_id, product]
+    min_rows: 100
+    fn: basket_pairs
+
+  - id: new_customers_trend
+    category: Customers
+    title: New customers over time
+    examples: ["How many new customers do we get each month?", "Are we acquiring customers?"]
+    keywords: [new customers, customer acquisition, acquiring, customer growth, how many customers, customer count, customers per month, new buyers]
+    requires: [date, customer]
+    min_days: 60
+    fn: new_customers_trend
+
+  - id: repeat_rate
+    category: Customers
+    title: Repeat customer rate
+    examples: ["How many customers buy again?", "What is our repeat purchase rate?"]
+    keywords: [repeat, buy again, come back, returning customers, repeat rate, repeat purchase, loyalty, loyal customers, one time buyers]
+    requires: [customer, order_id]
+    fn: repeat_rate
+
+  - id: top_customers_pareto
+    category: Customers
+    title: Customer concentration (80/20 view)
+    examples: ["Who are my best customers?", "How dependent are we on top customers?"]
+    keywords: [best customers, top customers, biggest customers, 80/20, pareto, customer concentration, depend on, vip, key accounts, valuable customers]
+    requires: [customer, revenue]
+    fn: top_customers_pareto
+
+  - id: rfm_segments
+    category: Customers
+    title: Customer segments (RFM)
+    examples: ["Segment my customers", "Which customers are champions and which are slipping?"]
+    keywords: [segment, segments, segmentation, rfm, champions, customer groups, group my customers, customer types, who to target]
+    requires: [customer, date, revenue]
+    min_days: 90
+    min_rows: 100
+    fn: rfm_segments
+
+  - id: cohort_retention
+    category: Customers
+    title: Retention by signup month (cohorts)
+    examples: ["How well do we retain customers?", "Show cohort retention"]
+    keywords: [retention, retain, cohort, cohorts, stick around, customer lifetime, lifetime, stay with us, retention rate]
+    requires: [customer, date]
+    min_days: 120
+    min_rows: 200
+    fn: cohort_retention
+
+  - id: churn_risk
+    category: Customers
+    title: Customers who stopped buying (churn risk)
+    examples: ["Which customers are we losing?", "Who is at risk of leaving?"]
+    keywords: [churn, losing customers, customers are we losing, we losing, lose customers, at risk, lapsed, stopped buying, win back, win-back, inactive customers, dormant, leaving us]
+    requires: [customer, date]
+    min_days: 120
+    min_rows: 200
+    fn: churn_risk
+
+  - id: revenue_by_channel
+    category: Marketing & channels
+    title: Revenue by sales / marketing channel
+    examples: ["Which channel brings the most sales?", "How do channels compare?"]
+    keywords: [channel, channels, marketing channel, sales channel, where do sales come from, traffic source, acquisition channel, instagram, google ads, email marketing, which source]
+    requires: [channel, revenue]
+    fn: revenue_by_channel
+
+  - id: margin_by_channel
+    category: Marketing & channels
+    title: Profit margin by channel
+    examples: ["Which channel is most profitable?", "Are some channels low-margin?"]
+    keywords: [channel is most profitable, channel is the most profitable, which channel is most, channel profit, channel margin, profitable channel, most profitable channel, channel profitability, margin by channel, channel roi, best roi]
+    requires: [channel, revenue, cost]
+    fn: margin_by_channel
+
+  - id: revenue_by_region
+    category: Marketing & channels
+    title: Revenue by region
+    examples: ["Which regions perform best?", "Where should we expand?"]
+    keywords: [region, regions, location, city, state, geography, geographic, where should we expand, expand, territory, area wise]
+    requires: [region, revenue]
+    fn: revenue_by_region
+
+  - id: profit_by_product
+    category: Profitability
+    title: Profit and margin by product
+    examples: ["Which products make the most profit?", "Are any products losing money?"]
+    keywords: [profit, profitable, most profit, margin, product margin, losing money, loss making, loss-making, profitability, which products make money, gross profit]
+    requires: [product, revenue, cost]
+    fn: profit_by_product
+
+  - id: margin_by_category
+    category: Profitability
+    title: Profit margin by category
+    examples: ["Which category has the best margin?", "Where do we make the most money by category?"]
+    keywords: [best margin, category has the best margin, category has the highest margin, category margin, margin by category, category profit, category profitability, margins by category, which category is most profitable]
+    requires: [category, revenue, cost]
+    fn: margin_by_category
+
+  - id: anomalies
+    category: Forecasting & risk
+    title: Unusual spikes and drops
+    examples: ["Were there any unusual weeks?", "Detect anomalies in sales"]
+    keywords: [anomaly, anomalies, unusual, spike, spikes, sudden drop, outlier, outliers, abnormal, strange, suddenly]
+    requires: [date, revenue]
+    min_days: 60
+    fn: anomalies
+
+  - id: forecast
+    category: Forecasting & risk
+    title: Revenue forecast (next 3 months)
+    examples: ["What will sales be next quarter?", "Forecast my revenue"]
+    keywords: [forecast, predict, prediction, next quarter, next month, next 3 months, projection, project, future sales, expected sales, what will sales]
+    requires: [date, revenue]
+    min_days: 180
+    fn: forecast
+
+strategies:
+  - id: marketing_plan
+    title: Marketing plan and budget split
+    examples: ["Help me plan marketing for next quarter", "How should I split my ad budget?"]
+    keywords: [marketing plan, marketing budget, ad budget, advertising budget, where should i spend, which channel should, campaign plan, promotion plan, marketing strategy, allocate budget, split my budget, plan marketing, run promotions, when to run]
+    uses: [revenue_by_channel, margin_by_channel, seasonality, weekday_pattern, new_customers_trend, revenue_trend]
+    goal: "Recommend how to plan marketing: which channels deserve more budget (revenue and margin), the best timing (season and weekday), and whether customer acquisition is healthy."
+    playbook:
+      - Rank channels by profit margin, not just revenue, and shift budget gradually toward the best margin channels.
+      - Time big campaigns just before your peak months and strongest weekdays.
+      - Track new customers per month so you can see if spend is actually acquiring people.
+      - Run any change as a small test (10-20% of budget) for 4 to 6 weeks before scaling.
+
+  - id: growth_plan
+    title: Growth strategy
+    examples: ["How can we grow faster?", "What should we focus on to increase sales?"]
+    keywords: [grow faster, increase sales, boost sales, improve sales, growth strategy, scale up, scale the business, increase revenue, how can we grow, sales strategy, what should we focus on, improve the business, business improvement, company improvement]
+    uses: [revenue_trend, growth_mom, top_products, revenue_by_channel, repeat_rate, revenue_by_region]
+    goal: "Recommend the biggest growth levers: is growth healthy, which products/channels/regions carry it, and how much comes from repeat customers."
+    playbook:
+      - Double down on the products, channels and regions that already carry most revenue.
+      - Raise repeat purchases (email reminders, loyalty offers); they are cheaper than new customers.
+      - Test one new region or channel at a time so you can measure what worked.
+
+  - id: profit_plan
+    title: Profit improvement plan
+    examples: ["How can we improve profit?", "Where are we losing money?"]
+    keywords: [improve profit, increase profit, improve margins, cut costs, reduce costs, where are we losing money, profit plan, pricing, raise prices, price increase, margin improvement, make more money]
+    uses: [profit_by_product, margin_by_category, margin_by_channel, bottom_products]
+    goal: "Recommend how to improve profit: loss-making or low-margin products, weak categories and channels, and what to fix first."
+    playbook:
+      - Review every loss-making product: raise price, cut cost, bundle it, or drop it.
+      - Protect high-margin categories with better stock availability and visibility.
+      - Cap spend on channels whose margin is below your average.
+
+  - id: retention_plan
+    title: Customer retention plan
+    examples: ["How do we keep customers longer?", "Plan a win-back campaign"]
+    keywords: [keep customers, retention plan, reduce churn, win back customers, win-back campaign, customer loyalty plan, improve retention, bring customers back, reactivate, loyalty program]
+    uses: [repeat_rate, cohort_retention, churn_risk, rfm_segments, top_customers_pareto]
+    goal: "Recommend a retention and win-back plan using repeat rate, cohort retention, lapsed customers and segments."
+    playbook:
+      - Send a win-back offer to lapsed customers, starting with the highest-value ones.
+      - Reward champions early (access, thank-you offers) so they stay.
+      - Look at month-1 retention: if it is weak, improve the first-purchase follow-up.
+
+  - id: product_plan
+    title: Product and inventory focus
+    examples: ["Which products should we stock more or drop?", "Plan our product range"]
+    keywords: [product strategy, product range, stock more, which products to stock, inventory plan, drop products, discontinue, product focus, assortment, what to sell more, merchandising, inventory]
+    uses: [top_products, bottom_products, category_share, basket_pairs, profit_by_product]
+    goal: "Recommend which products to push, bundle, fix or drop, using sales, margin and bought-together evidence."
+    playbook:
+      - Keep best sellers well stocked; stock-outs on them are your most expensive mistake.
+      - Bundle products that are frequently bought together to lift order value.
+      - Review the long tail: low sellers with low margin are candidates to drop.
+
+  - id: risk_review
+    title: Business risk review
+    examples: ["What risks should I worry about?", "Where are we exposed?"]
+    keywords: [risk, risks, risk review, exposed, vulnerable, what could go wrong, dependence, over dependent, threats, biggest worry, health check of the business]
+    uses: [top_customers_pareto, category_share, revenue_by_channel, anomalies, growth_mom]
+    goal: "Identify concentration and stability risks: reliance on a few customers, categories or channels, unusual swings, and recent growth direction."
+    playbook:
+      - If a few customers or one channel carry most revenue, build a second source before you need it.
+      - Investigate every unusual spike or drop; learn whether it is repeatable or a one-off.
+      - Review these numbers monthly so changes are caught early.
