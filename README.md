@@ -2,7 +2,13 @@
 
 An assistant that lets a company **upload its data, ask business questions in plain English, and find out what data it is still missing**. If the data isn't enough for a question, it says what to collect, how to collect it, and roughly when to come back.
 
-> Institute project built with AI assistance. All demo data is **synthetic**.
+## 🚀 Live Demo
+
+**Try the application:** [AI Analyst Agent – Live Application](https://ai-analyst-agent-uzklyfpgvrmbnukvzvpgxf.streamlit.app/)
+
+Upload your sales dataset, explore business insights, ask questions in natural language, and discover what additional data your business needs.
+
+*Deployed using Streamlit Community Cloud.*
 
 ## Why it's built this way
 
@@ -39,13 +45,6 @@ streamlit run app.py
 ```
 Open the sidebar and pick a sample dataset. No API key is needed.
 
-## Deploy free (Streamlit Community Cloud)
-
-1. Push this folder to a **public GitHub repo** (see `data/` and `.streamlit/secrets.toml.example` are included; the real `secrets.toml` is git-ignored).
-2. Go to https://share.streamlit.io → *Create app* → choose the repo, branch `main`, main file `app.py`.
-3. *(Optional)* In **App settings → Secrets**, add `GEMINI_API_KEY = "..."` (free key from https://aistudio.google.com/apikey) or `GROQ_API_KEY`. See `.streamlit/secrets.toml.example`.
-4. Deploy. Share the URL.
-
 ## Project structure
 
 ```
@@ -70,14 +69,12 @@ tests/test_core.py      Automated tests (pytest)
   * 47/47 on the set used while tuning keywords (this is **not** a fair estimate).
   * **33% correct on 12 unseen questions with offline matching, but 0 confidently wrong:** it declines and offers the closest options rather than guessing. Offline matching is a safety net; the **AI router is meant for varied wording**.
 
-## Known limitations (be upfront about these)
+## Known limitations
 
-* The live AI path (Gemini/Groq) was tested with mocked responses only. After adding a key, ask a few paraphrased questions to confirm it works. Model names change, so `GEMINI_MODEL` / `GROQ_MODEL` can be overridden in secrets. If the call fails, the app falls back to offline mode.
 * Handles one flat table (CSV/Excel). No live database connections yet.
 * Forecast is a simple trend + seasonality baseline, not a full model.
-* Margin = (revenue − cost) / revenue; ad spend is not in the data, so true channel ROI is not computed.
 * Free-tier API limits and Streamlit's free resources can change.
 
-## Ideas for later (your own upgrades)
+## Ideas for later
 
 Add new catalog questions (one YAML entry + one function), join multiple tables, add ad-spend data for true channel ROI, an A/B-test calculator, saved sessions, a stronger forecasting model.
